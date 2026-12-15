@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расчет АД — Теория</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="site-title" href="index.html">Расчет АД</a>
+      <nav class="nav">
+        <a href="index.html">Калькулятор</a>
+        <a class="active" href="theory.html">Теория</a>
+      </nav>
+      <button id="themeToggle" class="theme-toggle" type="button">&#9790; Темная</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Теория и расчетные формулы</h1>
+    <p class="subtitle">Формулы, используемые для расчета естественных характеристик асинхронного двигателя по паспортным данным.</p>
+
+    <div class="theory-list">
+      <section class="box">
+        <div class="box-head"><h2>1. Синхронная скорость и скольжение</h2></div>
+        <div class="formula">n₁ = 60 · f / p &nbsp;&nbsp;|&nbsp;&nbsp; &omega;₀ = &pi; · n₁ / 30</div>
+        <div class="formula">s = (n₁ &minus; n) / n₁ &nbsp;&nbsp;|&nbsp;&nbsp; n(s) = n₁ · (1 &minus; s)</div>
+        <ul class="theory-ul">
+          <li><strong>n₁, &omega;₀</strong> — синхронная частота (об/мин) и угловая скорость вращения поля (рад/с).</li>
+          <li><strong>f, p</strong> — частота питающей сети (Гц) и число пар полюсов статора.</li>
+          <li><strong>s</strong> — скольжение ротора (на холостом ходу s = 0, при пуске s = 1).</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>2. Моменты, мощность и токи статора</h2></div>
+        <div class="formula">Mн = (Pн · 1000) / &omega;н &nbsp;&nbsp;|&nbsp;&nbsp; Mк = &lambda;m · Mн &nbsp;&nbsp;|&nbsp;&nbsp; P₁ = Pн / &eta;н</div>
+        <div class="formula">Iн = (Pн · 1000) / (&radic;3 · Uн · &eta;н · cos &phi;н) &nbsp;&nbsp;|&nbsp;&nbsp; Iп = kI · Iн</div>
+        <ul class="theory-ul">
+          <li><strong>Mн, Mк</strong> — номинальный и критический (максимальный) моменты, Н·м.</li>
+          <li><strong>&lambda;m</strong> — кратность максимального момента (перегрузочная способность).</li>
+          <li><strong>Iн, Iп</strong> — номинальный и пусковой токи статора, А.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>3. Формула Клосса и ветви характеристики</h2></div>
+        <div class="formula">sк = sн · (&lambda;m + &radic;(&lambda;m&sup2; &minus; 1))</div>
+        <div class="formula">Упрощенная: M(s) = 2 · Mк / (s / sк + sк / s)</div>
+        <div class="formula">Уточненная: M(s) = 2 · Mк · (1 + a · sк) / (s / sк + sк / s + 2 · a · sк)</div>
+        <ul class="theory-ul">
+          <li><strong>Устойчивая ветвь (0 &le; s &le; sк):</strong> рабочий участок двигателя.</li>
+          <li><strong>Неустойчивая ветвь (sк &lt; s &le; 1):</strong> пусковой участок; при нагрузке выше Mк двигатель опрокидывается.</li>
+          <li><strong>a = R₁ / R₂'</strong> — коэффициент учета активного сопротивления статора.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <div class="box-head"><h2>4. Аппроксимация токовой характеристики I(s)</h2></div>
+        <div class="formula">I₀ &approx; Iн · (sin &phi;н &minus; cos &phi;н · sн / sк)</div>
+        <div class="formula">I(s) = &radic;(I₀&sup2; + (C · s&sup2;) / (1 + B · s&sup2;))</div>
+        <ul class="theory-ul">
+          <li>Коэффициенты <strong>B</strong> и <strong>C</strong> подбираются так, чтобы кривая точно проходила через точки I₀ (при s = 0), Iн (при s = sн) и Iп (при s = 1).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">Расчет характеристик асинхронных двигателей • Курсовой проект</footer>
+</body>
+</html>
