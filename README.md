@@ -4,8 +4,8 @@
 
 ## Ссылки
 
-- Сайт (GitHub Pages): `https://<ваш-логин>.github.io/<имя-репозитория>/`
-- Репозиторий: `https://github.com/<ваш-логин>/<имя-репозитория>`
+- Сайт (GitHub Pages): `https://Feniiiks83.github.io/NFasyncmotorcalc/`
+- Репозиторий: `https://github.com/Feniiiks83/NFasyncmotorcalc`
 
 ## Назначение и возможности
 
